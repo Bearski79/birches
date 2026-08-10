@@ -49,20 +49,16 @@ npm run dev
 
 1. Push this project to GitHub.  
 2. In Netlify: **Add new site → Import an existing project**.  
-3. Build settings:
+3. Build settings (or rely on `netlify.toml` in the repo):
 
    | Setting | Value |
    | --- | --- |
    | Build command | `npm run build` |
    | Publish directory | `dist` |
 
-4. SPA routing is already set via `public/_redirects` (copied into `dist` on build):
+   **Important:** Publish must be `dist`, not the repo root. Publishing the root serves `/src/main.tsx` and causes a blank white screen (MIME type error).
 
-   ```
-   /*    /index.html   200
-   ```
-
-   That allows direct visits to `/menu`, `/contact`, etc.
+4. SPA routing is set in `netlify.toml` and `public/_redirects` so `/menu`, `/contact`, etc. work.
 
 5. Deploy. Attach a custom domain when ready (e.g. `birchesrestaurant.com.au`) and enable HTTPS (Netlify does this automatically).
 
