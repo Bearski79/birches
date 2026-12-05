@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useSiteContent } from '../content/SiteContent'
 import SocialLinks from '../components/SocialLinks'
+import Sketch from '../components/Sketch'
 
 export default function Contact() {
   const { settings } = useSiteContent()
@@ -46,9 +47,11 @@ export default function Contact() {
           <div className="hero-shade" />
         </div>
         <div className="page-hero-content">
-          <h1 className="page-title reveal">Contact</h1>
-          <p className="page-lede reveal reveal-delay-1">
-            Bookings, enquiries, and same-day tables - phone is best.
+          <h1 className="page-title">Contact</h1>
+          <p className="page-lede">
+            The best way to book is to give us a ring, especially if you&apos;re hoping for a
+            table today or tomorrow. We&apos;re happy to answer any questions while we have you
+            on the phone.
           </p>
         </div>
       </section>
@@ -57,18 +60,18 @@ export default function Contact() {
         <div className="container contact-layout">
           <div>
             <div className="contact-block">
-              <h2>Visit</h2>
+              <h2>Address</h2>
               <p>{settings.addressLine1}</p>
               <p>{settings.addressLine2}</p>
               <p style={{ marginTop: '0.75rem' }}>
                 <a href={settings.mapsUrl} target="_blank" rel="noreferrer">
-                  Open in Google Maps →
+                  Get directions on Google Maps
                 </a>
               </p>
             </div>
 
             <div className="contact-block">
-              <h2>Call or write</h2>
+              <h2>Phone and email</h2>
               <p>
                 <a href={`tel:${settings.phoneTel}`}>{settings.phoneDisplay}</a>
               </p>
@@ -76,8 +79,8 @@ export default function Contact() {
                 <a href={`mailto:${settings.email}`}>{settings.email}</a>
               </p>
               <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', color: 'rgba(20,26,22,0.6)' }}>
-                Walk-ins are welcome; bookings are preferred. For a table in the
-                next 24 hours, please phone.
+                You&apos;re always welcome to walk in, although it&apos;s safer to book so we can
+                keep a table for you. If it&apos;s for today or tomorrow, please phone us.
               </p>
             </div>
 
@@ -94,92 +97,101 @@ export default function Contact() {
             </div>
 
             <div className="contact-block">
-              <h2>Follow along</h2>
+              <h2>Social</h2>
               <p className="section-copy" style={{ marginTop: 0, maxWidth: '22rem' }}>
-                Find us on Facebook and Instagram
+                You&apos;ll find us on Facebook and Instagram.
                 {settings.hashtag ? (
                   <>
                     {' '}
-                    - and tag your visit with <span className="hashtag">{settings.hashtag}</span>
+                    If you post photos from your visit, tag{' '}
+                    <span className="hashtag">{settings.hashtag}</span> so we can see them.
                   </>
                 ) : null}
-                .
               </p>
               <SocialLinks className="share-socials" />
             </div>
           </div>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <span className="eyebrow">Enquiry</span>
-            <h2 className="section-heading" style={{ fontSize: '2rem' }}>
-              Tell us when you&apos;d like to come
-            </h2>
+          <div className="contact-aside-col">
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <h2 className="section-heading" style={{ fontSize: '2rem' }}>
+                Email us
+              </h2>
 
-            {status === 'opened' && (
-              <div className="form-success" role="status">
-                Your email app should open with the enquiry ready to send. If nothing
-                opens, email us at{' '}
-                <a href={`mailto:${settings.email}`}>{settings.email}</a> or call{' '}
-                <a href={`tel:${settings.phoneTel}`}>{settings.phoneDisplay}</a>.
+              {status === 'opened' && (
+                <div className="form-success" role="status">
+                  Nothing has been sent yet. If your email app opens, send the draft
+                  from there. If it doesn&apos;t, email{' '}
+                  <a href={`mailto:${settings.email}`}>{settings.email}</a> or call{' '}
+                  <a href={`tel:${settings.phoneTel}`}>{settings.phoneDisplay}</a>.
+                </div>
+              )}
+
+              <div className="form-row">
+                <label>
+                  Name
+                  <input name="name" type="text" required autoComplete="name" />
+                </label>
+                <label>
+                  Email
+                  <input name="email" type="email" required autoComplete="email" />
+                </label>
               </div>
-            )}
 
-            <div className="form-row">
+              <div className="form-row">
+                <label>
+                  Phone
+                  <input name="phone" type="tel" autoComplete="tel" />
+                </label>
+                <label>
+                  Number of people
+                  <input name="guests" type="number" min={1} max={140} placeholder="2" />
+                </label>
+              </div>
+
               <label>
-                Name
-                <input name="name" type="text" required autoComplete="name" />
+                Preferred date
+                <input name="when" type="text" placeholder="e.g. Saturday lunch" />
               </label>
+
               <label>
-                Email
-                <input name="email" type="email" required autoComplete="email" />
+                Message
+                <textarea
+                  name="message"
+                  required
+                  placeholder="A booking, a function, or a question"
+                />
               </label>
-            </div>
 
-            <div className="form-row">
-              <label>
-                Phone
-                <input name="phone" type="tel" autoComplete="tel" />
-              </label>
-              <label>
-                Guests
-                <input name="guests" type="number" min={1} max={140} placeholder="2" />
-              </label>
-            </div>
+              <p className="form-note">{settings.bookingNote}</p>
 
-            <label>
-              Preferred date
-              <input name="when" type="text" placeholder="e.g. Saturday lunch" />
-            </label>
+              <button className="btn btn-forest" type="submit">
+                Open email
+              </button>
+            </form>
 
-            <label>
-              Message
-              <textarea
-                name="message"
-                required
-                placeholder="Booking, wedding, Christmas in July, Valentine's Day, dietary needs…"
-              />
-            </label>
-
-            <p className="form-note">{settings.bookingNote}</p>
-
-            <button className="btn btn-forest" type="submit">
-              Send enquiry
-            </button>
-          </form>
+            <Sketch
+              className="sketch-contact"
+              src="/images/sketches/elkhorn-fern.png"
+              alt="Graphite pencil sketch of an elkhorn fern growing on rough eucalypt bark"
+              name="Elkhorn fern"
+            />
+          </div>
         </div>
       </section>
 
       <section className="map-panel">
         <img
-          src="/images/ExteriorNatureBeeHouse.jpg"
-          alt="Garden approach to Birches Restaurant"
+          src="/images/sketches/somerset-trail.png"
+          alt="Pencil panorama from the Somerset Trail, with a rocky lookout, gums, ridges and the dam"
         />
         <div className="hero-shade" />
         <div className="map-panel-inner">
-          <h2 className="section-heading">Find us on Mt Mee</h2>
+          <h2 className="section-heading">Parking and access</h2>
           <p>
-            Parking for cars, coaches, and motorbikes. Coach groups welcome. Ramp
-            access at the entry. Fully licensed - no BYO.
+            There&apos;s parking here for cars and motorbikes, and room for a coach if you&apos;re
+            bringing a group. You&apos;ll find a ramp at the entry if steps are a bother. We&apos;re
+            fully licensed, so there&apos;s no BYO.
           </p>
           <a className="btn btn-primary" href={`tel:${settings.phoneTel}`}>
             Call to book

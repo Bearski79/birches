@@ -13,10 +13,10 @@ export const defaultSettings: SiteSettings = {
   hours: [
     { day: 'Monday', time: 'Closed' },
     { day: 'Tuesday', time: 'Closed' },
-    { day: 'Wednesday', time: '10:30am - 3pm' },
-    { day: 'Thursday', time: '10:30am - 3pm' },
-    { day: 'Friday', time: '10:30am - 3pm, 6pm - 10pm' },
-    { day: 'Saturday', time: '11am - 3:30pm, 6pm - 10pm' },
+    { day: 'Wednesday', time: '10:30am to 3pm' },
+    { day: 'Thursday', time: '10:30am to 3pm' },
+    { day: 'Friday', time: '10:30am to 3pm, 6pm to 10pm' },
+    { day: 'Saturday', time: '11am to 3:30pm, 6pm to 10pm' },
     { day: 'Sunday', time: 'Closed' },
   ],
   banner: {
@@ -24,12 +24,12 @@ export const defaultSettings: SiteSettings = {
     message: '',
   },
   bookingNote:
-    'Bookings are not considered confirmed unless staff respond via phone or email. Responses may be delayed on days we are closed (Sunday, Monday and Tuesday).',
+    "A booking isn't confirmed until one of us replies by phone or email. We're closed Sunday, Monday and Tuesday, so replies can be slower on those days.",
 }
 
 export const defaultMenu: MenuContent = {
   intro:
-    'Prices and dishes can change with the season. Ask about today’s specials, dietary needs, and what’s cooking for morning or afternoon tea. GF — gluten free · DF — dairy free.',
+    'Our menu and prices change through the year, so please treat this as a guide to what you can expect. You’re welcome to make it three courses, with an entree, a main and a dessert. We’re always happy to talk you through it, so ring us or ask when you sit down about today’s specials, the desserts and what’s on for morning and afternoon tea. If there’s something you can’t eat, let us know when you book. GF means gluten free and DF means dairy free.',
   sections: [
     {
       title: 'Starters',
@@ -135,28 +135,26 @@ export const defaultMenu: MenuContent = {
     },
     {
       title: 'Morning & afternoon tea',
-      note: 'Daily specials — ask what’s baking today',
+      note: 'The tea menu changes from day to day. Ask what’s on.',
       items: [
         {
           name: 'Scones with jam and cream',
           price: 'Daily',
-          description: 'A classic pause with coffee or tea and the view.',
         },
         {
           name: 'Orange cake',
           price: 'Daily',
           dietary: ['GF'],
-          description: 'Often on the specials board — light, citrusy, gluten free.',
+          description: 'Not every day. Ask if it’s on.',
         },
         {
           name: 'Rocky road',
           price: 'Daily',
-          description: 'A sweet treat when it appears on the day’s list.',
         },
         {
           name: 'Coffee & tea',
           price: 'All day',
-          description: 'Espresso, a wide selection of teas, and homemade goodies.',
+          description: 'Espresso coffee and a choice of teas.',
         },
       ],
     },

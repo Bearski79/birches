@@ -111,12 +111,12 @@ export default function Layout() {
             </p>
             {settings.hashtag ? (
               <p className="footer-hashtag">
-                Share your visit · <span>{settings.hashtag}</span>
+                Tag your photos <span>{settings.hashtag}</span>
               </p>
             ) : null}
           </div>
         </div>
-        <div className="footer-bottom">Closed Sunday - Tuesday · Fully licensed</div>
+        <div className="footer-bottom">Open Wednesday to Saturday. Fully licensed, no BYO.</div>
       </footer>
     </div>
   )

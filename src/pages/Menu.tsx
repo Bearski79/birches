@@ -1,5 +1,6 @@
 import { formatMenuItemName } from '../content/sanity'
 import { useSiteContent } from '../content/SiteContent'
+import Sketch from '../components/Sketch'
 
 export default function Menu() {
   const { settings, menu } = useSiteContent()
@@ -10,23 +11,32 @@ export default function Menu() {
         <div className="hero-media">
           <img
             src="/images/ChristmasinJuly3.jpg"
-            alt="A festive dining table at Birches ready for guests"
+            alt="Dining table set for Christmas in July"
           />
           <div className="hero-shade" />
         </div>
         <div className="page-hero-content">
-          <h1 className="page-title reveal">Menu</h1>
-          <p className="page-lede reveal reveal-delay-1">
-            Modern Australian plates, plus daily specials for morning and afternoon tea.
+          <h1 className="page-title">Menu</h1>
+          <p className="page-lede">
+            Come up for lunch Wednesday to Saturday, or dinner on Friday and Saturday night. You can make it three courses, entree, main and dessert, or just stop for coffee and cake. Morning and afternoon tea changes from day to day.
           </p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <span className="eyebrow">From the kitchen</span>
-          <h2 className="section-heading">Our menu</h2>
-          <p className="menu-note">{menu.intro}</p>
+          <div className="section-head-with-sketch">
+            <div>
+              <h2 className="section-heading">Lunch &amp; dinner</h2>
+              <p className="menu-note">{menu.intro}</p>
+            </div>
+            <Sketch
+              className="sketch-menu"
+              src="/images/sketches/banksia.png"
+              alt="Coloured pencil and graphite sketch of a hairpin banksia flower spike and serrated leaves"
+              name="Hairpin banksia"
+            />
+          </div>
 
           <div className="menu-grid">
             {menu.sections.map((section) => (
@@ -64,7 +74,7 @@ export default function Menu() {
 
           <p style={{ marginTop: '2.5rem', textAlign: 'center' }}>
             <a className="btn btn-forest" href={`tel:${settings.phoneTel}`}>
-              Call for today’s specials · {settings.phoneDisplay}
+              Ring {settings.phoneDisplay} for today&apos;s specials
             </a>
           </p>
         </div>

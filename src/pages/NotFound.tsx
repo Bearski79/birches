@@ -4,11 +4,9 @@ export default function NotFound() {
   return (
     <section className="section not-found">
       <div className="container-narrow" style={{ textAlign: 'center' }}>
-        <span className="eyebrow">404</span>
         <h1 className="section-heading">Page not found</h1>
         <p className="section-copy" style={{ marginInline: 'auto' }}>
-          That page doesn&apos;t exist - or the link may be out of date. Head home
-          or get in touch to book a table.
+          That page doesn&apos;t exist, or the link is out of date.
         </p>
         <div className="hero-actions" style={{ justifyContent: 'center', marginTop: '1.75rem' }}>
           <Link className="btn btn-forest" to="/">
