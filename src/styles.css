@@ -977,6 +977,56 @@ p {
   border-top: 1px solid rgba(26, 46, 34, 0.14);
 }
 
+.acknowledgement {
+  padding-top: 0;
+}
+
+.acknowledgement-inner {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 40rem) 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid rgba(26, 46, 34, 0.14);
+}
+
+.acknowledgement-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--forest);
+}
+
+.acknowledgement-note {
+  margin-top: 0.85rem;
+  color: var(--moss);
+}
+
+.acknowledgement-flag {
+  justify-self: end;
+  align-self: end;
+  width: 64px;
+  height: 32px;
+  box-shadow: 0 0 0 1px rgba(26, 46, 34, 0.15);
+}
+
+@media (max-width: 900px) {
+  .acknowledgement-inner {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  .acknowledgement-flag {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .acknowledgement-inner {
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
 .owner-quotes--plain {
   padding-top: 0;
   border-top: 0;

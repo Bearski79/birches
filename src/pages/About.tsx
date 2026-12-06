@@ -171,6 +171,36 @@ export default function About() {
         </div>
       </section>
 
+      {text.showAcknowledgement && (
+        <section className="section section-tight acknowledgement">
+          <div className="container acknowledgement-inner">
+            <Sketch
+              className="acknowledgement-sketch"
+              src="/images/sketches/squirrel-glider.webp"
+              alt="Coloured pencil and graphite sketch of a squirrel glider sitting on a eucalypt branch, its bushy tail tipped with black"
+              name="Squirrel glider"
+            />
+            <div>
+              <p className="acknowledgement-text">
+                <Copy text={text.acknowledgementText} />
+              </p>
+              <p className="section-copy acknowledgement-note">
+                <Copy text={text.dahmongahText} />
+              </p>
+            </div>
+            <svg
+              className="acknowledgement-flag"
+              viewBox="0 0 2 1"
+              role="img"
+              aria-label="Australian Aboriginal Flag, designed by Harold Thomas"
+            >
+              <rect width="2" height="0.5" fill="#000" />
+              <rect y="0.5" width="2" height="0.5" fill="#e03c31" />
+              <circle cx="1" cy="0.5" r="0.25" fill="#ffc72c" />
+            </svg>
+          </div>
+        </section>
+      )}
     </>
   )
 }

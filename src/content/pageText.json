@@ -13,14 +13,17 @@
     "nameHeading": "Why Birches?",
     "nameText": "The name reflects the distinctive country environment and atmosphere that have made this place special to the people who visit.",
     "mountainHeading": "On top of Mt Mee",
-    "mountainText": "You'll find us at 1350 Mt Mee Road, on top of the mountain. Take a seat out on the verandah and you're looking over the paddocks, and on a clear day you can pick out Redcliffe and see across Moreton Bay to Moreton Island. There's a small country church just across the road if you feel like stretching your legs after lunch. In summer most people like to eat out on the verandah, and in winter we light the fire and everyone moves inside to be near it.",
+    "mountainText": "You'll find us at 1350 Mt Mee Road, on top of the mountain. Take a seat out on the verandah and you're looking over the paddocks, and on a clear day you can pick out Redcliffe and see across Moreton Bay to Moreton Island. Across the road is the old Mt Mee church. It closed a few years ago, but it's still a lovely old building to look at if you feel like stretching your legs after lunch. In summer most people like to eat out on the verandah, and in winter we light the fire and everyone moves inside to be near it.",
     "insideHeading": "Inside the Queenslander",
     "insideText": "Come inside and it's all one room, with brushbox floors under your feet and a raked timber ceiling overhead. The fire sits in the middle, and we light it as soon as the weather cools off. On a good day we open the French doors onto the verandahs, and if it turns windy or wet we drop the clear blinds so you can still sit outside and stay dry. Between the two we have room for about 80 of you inside and about 60 on the verandahs.",
     "foodHeading": "The food",
     "foodText": "Darren does the cooking, and he looks after people out the front as well, so don't be surprised if he stops at your table for a chat. Everything is cooked here in our own kitchen. You can have all three courses if you like, an entree, a main and a dessert, or just come up for coffee and cake. If you're vegetarian, or there's something you can't eat, let us know when you book so Darren can plan for you. You're welcome to bring the kids. We're fully licensed, so you can have a glass of wine with your meal, and there's no BYO.",
     "functionsHeading": "Weddings and functions",
     "functionsText": "We host a lot of weddings here, and plenty of birthdays and anniversaries as well. Christmas in July books out, so ring Lynn early if you'd like to come along to that. If you have a wedding or a party of your own in mind, a date and a rough idea of numbers is all she needs to get started.",
-    "sketchHeading": "Friends you might meet on Mt Mee"
+    "sketchHeading": "Friends you might meet on Mt Mee",
+    "showAcknowledgement": true,
+    "acknowledgementText": "We acknowledge the Jinibara people, the Traditional Custodians of the land around Mt Mee, and pay our respects to their Elders past and present.",
+    "dahmongahText": "Long before it was Mt Mee, this place was known as Dahmongah, a word for the gliders that still live in the forest here."
   },
   "menu": {
     "lede": "Come up for lunch {open days}, or dinner on {dinner days} night. You can make it three courses, entree, main and dessert, or just stop for coffee and cake. Morning and afternoon tea changes from day to day."

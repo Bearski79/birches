@@ -14,6 +14,12 @@ describe('mergePageText', () => {
     expect(merged.events).toEqual(defaultPageText.events)
   })
 
+  it('honours an on/off switch and keeps the built-in setting when it is unset', () => {
+    expect(mergePageText({ about: { showAcknowledgement: false } }).about.showAcknowledgement).toBe(false)
+    expect(mergePageText({ about: {} }).about.showAcknowledgement).toBe(true)
+    expect(mergePageText({ about: { showAcknowledgement: 'no' } }).about.showAcknowledgement).toBe(true)
+  })
+
   it('ignores fields the site does not know about', () => {
     const merged = mergePageText({ home: { somethingElse: 'x' } }) as unknown as Record<string, Record<string, string>>
     expect(merged.home.somethingElse).toBeUndefined()

@@ -31,6 +31,9 @@ const LABELS: Record<string, string> = {
   functionsHeading: 'Weddings and functions heading',
   functionsText: 'Weddings and functions text',
   sketchHeading: 'Sketches heading',
+  showAcknowledgement: 'Show the acknowledgement of Country',
+  acknowledgementText: 'Acknowledgement of Country',
+  dahmongahText: 'Dahmongah line under the acknowledgement',
   seatingHeading: 'Seating heading',
   seatingText: 'Seating text',
   weddingsHeading: 'Weddings heading',
@@ -67,13 +70,15 @@ export const pageText = defineType({
       type: 'object',
       description: PLACEHOLDERS,
       options: { collapsible: true, collapsed: page !== 'home' },
-      fields: Object.keys(defaults[page]).map((field) =>
-        defineField({
-          name: field,
-          title: LABELS[field] ?? field,
-          type: field.endsWith('Heading') ? 'string' : 'text',
-          ...(field.endsWith('Heading') ? {} : { rows: 4 }),
-        }),
+      fields: Object.entries(defaults[page]).map(([field, value]) =>
+        typeof value === 'boolean'
+          ? defineField({ name: field, title: LABELS[field] ?? field, type: 'boolean' })
+          : defineField({
+              name: field,
+              title: LABELS[field] ?? field,
+              type: field.endsWith('Heading') ? 'string' : 'text',
+              ...(field.endsWith('Heading') ? {} : { rows: 4 }),
+            }),
       ),
     }),
   ),

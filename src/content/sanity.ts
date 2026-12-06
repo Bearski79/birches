@@ -126,11 +126,15 @@ function mergeMenu(raw: Partial<MenuContent> | null): MenuContent {
 /** Each field falls back to the built-in wording when it's missing or blank in Sanity. */
 export function mergePageText(raw: unknown): PageText {
   const source = (raw ?? {}) as Record<string, Record<string, unknown> | undefined>
-  const merged = {} as Record<string, Record<string, string>>
-  for (const [page, fields] of Object.entries(defaultPageText) as [string, Record<string, string>][]) {
+  const merged = {} as Record<string, Record<string, string | boolean>>
+  for (const [page, fields] of Object.entries(defaultPageText) as [string, Record<string, string | boolean>][]) {
     merged[page] = {}
     for (const [field, fallback] of Object.entries(fields)) {
-      merged[page][field] = pickString(source[page]?.[field], fallback)
+      const value = source[page]?.[field]
+      merged[page][field] =
+        typeof fallback === 'boolean'
+          ? typeof value === 'boolean' ? value : fallback
+          : pickString(value, fallback)
     }
   }
   return merged as PageText
