@@ -4,11 +4,18 @@ import { useSiteContent } from '../content/SiteContent'
 import SocialLinks from '../components/SocialLinks'
 import Sketch from '../components/Sketch'
 import Copy from '../components/Copy'
+import DriveMap from '../components/DriveMap'
 
 export default function Contact() {
   const { settings, pageText } = useSiteContent()
   const text = pageText.contact
   const [status, setStatus] = useState<'idle' | 'opened' | 'fallback'>('idle')
+
+  function printMap() {
+    document.body.classList.add('print-map')
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-map'), { once: true })
+    window.print()
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -171,6 +178,34 @@ export default function Contact() {
               width={1152}
               height={864}
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight finding-us" style={{ paddingTop: 0 }}>
+        <div className="container split">
+          <figure className="drive-map-figure">
+            <DriveMap />
+          </figure>
+          <div className="split-copy">
+            <h2 className="section-heading">
+              <Copy text={text.directionsHeading} />
+            </h2>
+            <p className="section-copy">
+              <Copy text={text.directionsText} />
+            </p>
+            <p className="section-copy">
+              <Copy text={text.printNote} />
+            </p>
+            <div className="finding-us-actions">
+              <button className="btn btn-forest" type="button" onClick={printMap}>
+                Print the map
+              </button>
+              <a className="btn btn-outline-dark" href={settings.mapsUrl} target="_blank" rel="noreferrer">
+                Open in Google Maps
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

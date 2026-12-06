@@ -10,6 +10,8 @@
   },
   "about": {
     "lede": "We're Darren and Lynn, and Birches has been our place for many years. Darren does the cooking and likes to come out for a chat, and Lynn is the one to ask for if you're planning a function.",
+    "nameHeading": "Why Birches?",
+    "nameText": "The name reflects the distinctive country environment and atmosphere that have made this place special to the people who visit.",
     "mountainHeading": "On top of Mt Mee",
     "mountainText": "You'll find us at 1350 Mt Mee Road, on top of the mountain. Take a seat out on the verandah and you're looking over the paddocks, and on a clear day you can pick out Redcliffe and see across Moreton Bay to Moreton Island. There's a small country church just across the road if you feel like stretching your legs after lunch. In summer most people like to eat out on the verandah, and in winter we light the fire and everyone moves inside to be near it.",
     "insideHeading": "Inside the Queenslander",
@@ -42,6 +44,9 @@
     "lede": "The best way to book is to give us a ring, especially if you're hoping for a table today or tomorrow. We're happy to answer any questions while we have you on the phone.",
     "walkInNote": "You're always welcome to walk in, although it's safer to book so we can keep a table for you. If it's for today or tomorrow, please phone us.",
     "socialText": "You'll find us on Facebook and Instagram. If you post photos from your visit, tag {hashtag} so we can see them.",
+    "directionsHeading": "Finding us",
+    "directionsText": "We're about an hour from Brisbane. You can come up through Samford and Dayboro and then climb Mt Mee Road, or take the Bruce Highway to Caboolture and follow the D'Aguilar Highway through Wamuran, then turn up Campbells Pocket Road or carry on to D'Aguilar and come down Mt Mee Road. We're at 1350 Mt Mee Road, just north of the township.",
+    "printNote": "Print it out and use it as a reference while your mouth waters on the drive up. We look forward to welcoming you soon.",
     "parkingHeading": "Parking and access",
     "parkingText": "There's parking here for cars and motorbikes, and room for a coach if you're bringing a group. You'll find a ramp at the entry if steps are a bother. We're fully licensed, so there's no BYO."
   }

@@ -28,6 +28,12 @@ export default function About() {
         <div className="container sketch-aside">
           <div>
             <h2 className="section-heading">
+              <Copy text={text.nameHeading} />
+            </h2>
+            <p className="section-copy" style={{ maxWidth: '42rem' }}>
+              <Copy text={text.nameText} />
+            </p>
+            <h2 className="section-heading" style={{ marginTop: '2.5rem' }}>
               <Copy text={text.mountainHeading} />
             </h2>
             <p className="section-copy" style={{ maxWidth: '42rem' }}>
@@ -40,6 +46,22 @@ export default function About() {
             alt="Coloured pencil and graphite sketch of a laughing kookaburra perched on a eucalypt branch"
             name="Laughing kookaburra"
           />
+        </div>
+      </section>
+
+      <section className="section section-tight" style={{ paddingTop: 0 }}>
+        <div className="container owner-quotes">
+          <blockquote>
+            <p className="quote">
+              &ldquo;We are a team in the kitchen. Using the freshest and highest quality
+              ingredients, we prepare and cook everything on site to create innovative,
+              generous and delicious meals. Variety is the key and catering for all
+              tastes and needs is important to me&rdquo;.
+            </p>
+            <footer className="quote-attr">
+              Darren Page<span>Chef / Host</span>
+            </footer>
+          </blockquote>
         </div>
       </section>
 
@@ -78,6 +100,20 @@ export default function About() {
               <Copy text={text.foodText} />
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section section-tight" style={{ paddingBottom: 0 }}>
+        <div className="container owner-quotes owner-quotes--plain">
+          <blockquote>
+            <p className="quote">
+              &ldquo;We take pride in our personal attention to detail, warm hospitality
+              and service&rdquo;.
+            </p>
+            <footer className="quote-attr">
+              Lynn Page<span>Function Coordinator / Host</span>
+            </footer>
+          </blockquote>
         </div>
       </section>
 

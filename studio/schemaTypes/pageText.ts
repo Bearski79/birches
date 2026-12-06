@@ -20,6 +20,8 @@ const LABELS: Record<string, string> = {
   shareText: 'Find us online text',
   driveHeading: 'Scenic drive heading',
   driveText: 'Scenic drive text',
+  nameHeading: 'Why Birches heading',
+  nameText: 'Why Birches text',
   mountainHeading: 'Mt Mee heading',
   mountainText: 'Mt Mee text',
   insideHeading: 'Inside heading',
@@ -43,6 +45,9 @@ const LABELS: Record<string, string> = {
   talkText: 'Talk to us text',
   walkInNote: 'Walk-in note under phone and email',
   socialText: 'Social text',
+  directionsHeading: 'Finding us heading',
+  directionsText: 'Finding us directions',
+  printNote: 'Note under the directions',
   parkingHeading: 'Parking heading',
   parkingText: 'Parking text',
 }
