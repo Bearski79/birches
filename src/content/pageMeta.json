@@ -1,0 +1,36 @@
+{
+  "siteUrl": "https://www.birchesrestaurant.com.au",
+  "siteName": "Birches Restaurant",
+  "pages": {
+    "/": {
+      "title": "Birches Restaurant | Mount Mee",
+      "description": "Come visit us on top of Mt Mee for coffee and cake, wine and a three-course dinner, or a special day. On a clear day you can see across Moreton Bay to the ocean.",
+      "image": "/images/share/home.jpg"
+    },
+    "/about": {
+      "title": "About Birches | Mount Mee",
+      "description": "Darren and Lynn run Birches, a Queenslander on top of Mt Mee with a fire in the middle of the dining room and a verandah over the paddocks.",
+      "image": "/images/share/about.jpg"
+    },
+    "/menu": {
+      "title": "Menu | Birches Restaurant, Mount Mee",
+      "description": "Lunch Wednesday to Saturday and dinner Friday and Saturday. Entree, main and dessert, or coffee and cake. Gluten free and dairy free dishes marked.",
+      "image": "/images/share/menu.jpg"
+    },
+    "/events": {
+      "title": "Weddings and Events | Birches, Mount Mee",
+      "description": "Weddings, birthdays, Christmas in July and Valentine's Day at Birches on Mt Mee. About 80 inside and 60 on the verandahs. Talk to Lynn about your date.",
+      "image": "/images/share/events.jpg"
+    },
+    "/contact": {
+      "title": "Contact and Bookings | Birches, Mount Mee",
+      "description": "Ring (07) 5498 2244 to book a table at Birches, 1350 Mt Mee Road, Mount Mee. Hours, directions, parking for cars and coaches, and a ramp at the entry.",
+      "image": "/images/share/contact.jpg"
+    },
+    "/privacy": {
+      "title": "Privacy | Birches Restaurant, Mount Mee",
+      "description": "How Birches Restaurant on Mt Mee handles the details you give us when you book, enquire or visit our website.",
+      "image": "/images/share/home.jpg"
+    }
+  }
+}

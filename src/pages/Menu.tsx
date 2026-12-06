@@ -1,16 +1,17 @@
 import { formatMenuItemName } from '../content/sanity'
 import { useSiteContent } from '../content/SiteContent'
 import Sketch from '../components/Sketch'
+import Copy from '../components/Copy'
 
 export default function Menu() {
-  const { settings, menu } = useSiteContent()
+  const { settings, menu, pageText } = useSiteContent()
 
   return (
     <>
       <section className="page-hero">
         <div className="hero-media">
-          <img
-            src="/images/ChristmasinJuly3.jpg"
+          <img fetchPriority="high"
+            src="/images/ChristmasinJuly3.webp"
             alt="Dining table set for Christmas in July"
           />
           <div className="hero-shade" />
@@ -18,7 +19,7 @@ export default function Menu() {
         <div className="page-hero-content">
           <h1 className="page-title">Menu</h1>
           <p className="page-lede">
-            Come up for lunch Wednesday to Saturday, or dinner on Friday and Saturday night. You can make it three courses, entree, main and dessert, or just stop for coffee and cake. Morning and afternoon tea changes from day to day.
+            <Copy text={pageText.menu.lede} />
           </p>
         </div>
       </section>
@@ -32,7 +33,7 @@ export default function Menu() {
             </div>
             <Sketch
               className="sketch-menu"
-              src="/images/sketches/banksia.png"
+              src="/images/sketches/banksia.webp"
               alt="Coloured pencil and graphite sketch of a hairpin banksia flower spike and serrated leaves"
               name="Hairpin banksia"
             />
@@ -43,14 +44,14 @@ export default function Menu() {
               <div className="menu-group" key={section.title}>
                 <h3>{section.title}</h3>
                 {section.note ? (
-                  <p style={{ marginTop: '0.5rem', color: 'rgba(20,26,22,0.55)', fontSize: '0.9rem' }}>
+                  <p style={{ marginTop: '0.5rem', color: 'rgba(20,26,22,0.72)', fontSize: '0.9rem' }}>
                     {section.note}
                   </p>
                 ) : null}
                 <ul className="menu-items">
                   {section.items.map((item) => (
                     <li className="menu-item" key={`${section.title}-${item.name}`}>
-                      <h3>{formatMenuItemName(item.name, item.dietary)}</h3>
+                      <h4>{formatMenuItemName(item.name, item.dietary)}</h4>
                       {item.price ? <span className="price">{item.price}</span> : null}
                       {item.description ? <p>{item.description}</p> : null}
                     </li>
@@ -62,13 +63,13 @@ export default function Menu() {
 
           <div className="menu-photos">
             <figure className="tall">
-              <img src="/images/Food5.jpg" alt="Main course plated at Birches" />
+              <img loading="lazy" decoding="async" src="/images/Food5.webp" alt="Main course plated at Birches" />
             </figure>
             <figure>
-              <img src="/images/Food2.jpg" alt="Entrée from the Birches kitchen" />
+              <img loading="lazy" decoding="async" src="/images/Food2.webp" alt="Entrée from the Birches kitchen" />
             </figure>
             <figure>
-              <img src="/images/Drink1.jpg" alt="A drink served at Birches" />
+              <img loading="lazy" decoding="async" src="/images/Drink1.webp" alt="A drink served at Birches" />
             </figure>
           </div>
 

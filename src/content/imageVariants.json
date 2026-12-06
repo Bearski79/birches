@@ -1,0 +1,66 @@
+{
+  "/images/External.webp": {
+    "width": 1400,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/Fireplace.webp": {
+    "width": 1440,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/Wedding1.webp": {
+    "width": 1920,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/Wedding2.webp": {
+    "width": 1562,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/ChristmasinJuly1.webp": {
+    "width": 1920,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/ChristmasinJuly2.webp": {
+    "width": 1440,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/ChristmasinJuly4.webp": {
+    "width": 1440,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/ValentinesFireplace.webp": {
+    "width": 1860,
+    "variants": [
+      640,
+      960,
+      1280
+    ]
+  }
+}

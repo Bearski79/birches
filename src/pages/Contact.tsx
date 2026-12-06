@@ -3,9 +3,11 @@ import type { FormEvent } from 'react'
 import { useSiteContent } from '../content/SiteContent'
 import SocialLinks from '../components/SocialLinks'
 import Sketch from '../components/Sketch'
+import Copy from '../components/Copy'
 
 export default function Contact() {
-  const { settings } = useSiteContent()
+  const { settings, pageText } = useSiteContent()
+  const text = pageText.contact
   const [status, setStatus] = useState<'idle' | 'opened' | 'fallback'>('idle')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -40,8 +42,8 @@ export default function Contact() {
     <>
       <section className="page-hero">
         <div className="hero-media">
-          <img
-            src="/images/External.jpg"
+          <img fetchPriority="high"
+            src="/images/External.webp"
             alt="Birches Restaurant from Mt Mee Road"
           />
           <div className="hero-shade" />
@@ -49,9 +51,7 @@ export default function Contact() {
         <div className="page-hero-content">
           <h1 className="page-title">Contact</h1>
           <p className="page-lede">
-            The best way to book is to give us a ring, especially if you&apos;re hoping for a
-            table today or tomorrow. We&apos;re happy to answer any questions while we have you
-            on the phone.
+            <Copy text={text.lede} />
           </p>
         </div>
       </section>
@@ -66,6 +66,7 @@ export default function Contact() {
               <p style={{ marginTop: '0.75rem' }}>
                 <a href={settings.mapsUrl} target="_blank" rel="noreferrer">
                   Get directions on Google Maps
+                  <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </p>
             </div>
@@ -78,9 +79,8 @@ export default function Contact() {
               <p>
                 <a href={`mailto:${settings.email}`}>{settings.email}</a>
               </p>
-              <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', color: 'rgba(20,26,22,0.6)' }}>
-                You&apos;re always welcome to walk in, although it&apos;s safer to book so we can
-                keep a table for you. If it&apos;s for today or tomorrow, please phone us.
+              <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', color: 'rgba(20,26,22,0.74)' }}>
+                <Copy text={text.walkInNote} />
               </p>
             </div>
 
@@ -99,14 +99,7 @@ export default function Contact() {
             <div className="contact-block">
               <h2>Social</h2>
               <p className="section-copy" style={{ marginTop: 0, maxWidth: '22rem' }}>
-                You&apos;ll find us on Facebook and Instagram.
-                {settings.hashtag ? (
-                  <>
-                    {' '}
-                    If you post photos from your visit, tag{' '}
-                    <span className="hashtag">{settings.hashtag}</span> so we can see them.
-                  </>
-                ) : null}
+                <Copy text={text.socialText} />
               </p>
               <SocialLinks className="share-socials" />
             </div>
@@ -172,26 +165,28 @@ export default function Contact() {
 
             <Sketch
               className="sketch-contact"
-              src="/images/sketches/elkhorn-fern.png"
+              src="/images/sketches/elkhorn-fern.webp"
               alt="Graphite pencil sketch of an elkhorn fern growing on rough eucalypt bark"
               name="Elkhorn fern"
+              width={1152}
+              height={864}
             />
           </div>
         </div>
       </section>
 
       <section className="map-panel">
-        <img
-          src="/images/sketches/somerset-trail.png"
+        <img loading="lazy" decoding="async"
+          src="/images/sketches/somerset-trail.webp"
           alt="Pencil panorama from the Somerset Trail, with a rocky lookout, gums, ridges and the dam"
         />
         <div className="hero-shade" />
         <div className="map-panel-inner">
-          <h2 className="section-heading">Parking and access</h2>
+          <h2 className="section-heading">
+            <Copy text={text.parkingHeading} />
+          </h2>
           <p>
-            There&apos;s parking here for cars and motorbikes, and room for a coach if you&apos;re
-            bringing a group. You&apos;ll find a ramp at the entry if steps are a bother. We&apos;re
-            fully licensed, so there&apos;s no BYO.
+            <Copy text={text.parkingText} />
           </p>
           <a className="btn btn-primary" href={`tel:${settings.phoneTel}`}>
             Call to book

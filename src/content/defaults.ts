@@ -1,4 +1,7 @@
-import type { MenuContent, SiteSettings } from './types'
+import type { MenuContent, PageText, SiteSettings } from './types'
+import pageText from './pageText.json'
+
+export const defaultPageText: PageText = pageText
 
 export const defaultSettings: SiteSettings = {
   phoneDisplay: '(07) 5498 2244',
@@ -145,7 +148,6 @@ export const defaultMenu: MenuContent = {
           name: 'Orange cake',
           price: 'Daily',
           dietary: ['GF'],
-          description: 'Not every day. Ask if it’s on.',
         },
         {
           name: 'Rocky road',

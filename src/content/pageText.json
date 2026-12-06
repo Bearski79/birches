@@ -1,0 +1,48 @@
+{
+  "home": {
+    "heroText": "Come visit us on the top of Mt Mee, where on a clear day you can take in the stunning views across Moreton Bay to the ocean. Whether it's for coffee and cake, delicious wine and a three-course dinner, or even to celebrate a special day, we look forward to welcoming you soon.",
+    "splitHeading": "A Queenslander in the trees",
+    "splitText": "When the weather cools down we light the fire in the middle of the dining room, and you're welcome to sit beside it with a hot chocolate or settle in for a meal. On a warmer day we open the French doors, and you can eat out on the verandah with the paddocks spread out in front of you.",
+    "shareHeading": "Find us online",
+    "shareText": "You'll find us on Facebook and Instagram. If you take a few photos while you're up here and post them, add {hashtag} so we can find them, because we really do enjoy seeing them.",
+    "driveHeading": "Enjoy the scenic drive up Mt Mee",
+    "driveText": "We're less than an hour from Brisbane, and you'll find us open {open days}. If you'd like a table today or tomorrow, it's best to give us a ring rather than email, so we can tell you straight away what we have free."
+  },
+  "about": {
+    "lede": "We're Darren and Lynn, and Birches has been our place for many years. Darren does the cooking and likes to come out for a chat, and Lynn is the one to ask for if you're planning a function.",
+    "mountainHeading": "On top of Mt Mee",
+    "mountainText": "You'll find us at 1350 Mt Mee Road, on top of the mountain. Take a seat out on the verandah and you're looking over the paddocks, and on a clear day you can pick out Redcliffe and see across Moreton Bay to Moreton Island. There's a small country church just across the road if you feel like stretching your legs after lunch. In summer most people like to eat out on the verandah, and in winter we light the fire and everyone moves inside to be near it.",
+    "insideHeading": "Inside the Queenslander",
+    "insideText": "Come inside and it's all one room, with brushbox floors under your feet and a raked timber ceiling overhead. The fire sits in the middle, and we light it as soon as the weather cools off. On a good day we open the French doors onto the verandahs, and if it turns windy or wet we drop the clear blinds so you can still sit outside and stay dry. Between the two we have room for about 80 of you inside and about 60 on the verandahs.",
+    "foodHeading": "The food",
+    "foodText": "Darren does the cooking, and he looks after people out the front as well, so don't be surprised if he stops at your table for a chat. Everything is cooked here in our own kitchen. You can have all three courses if you like, an entree, a main and a dessert, or just come up for coffee and cake. If you're vegetarian, or there's something you can't eat, let us know when you book so Darren can plan for you. You're welcome to bring the kids. We're fully licensed, so you can have a glass of wine with your meal, and there's no BYO.",
+    "functionsHeading": "Weddings and functions",
+    "functionsText": "We host a lot of weddings here, and plenty of birthdays and anniversaries as well. Christmas in July books out, so ring Lynn early if you'd like to come along to that. If you have a wedding or a party of your own in mind, a date and a rough idea of numbers is all she needs to get started.",
+    "sketchHeading": "Friends you might meet on Mt Mee"
+  },
+  "menu": {
+    "lede": "Come up for lunch {open days}, or dinner on {dinner days} night. You can make it three courses, entree, main and dessert, or just stop for coffee and cake. Morning and afternoon tea changes from day to day."
+  },
+  "events": {
+    "lede": "If you have something to celebrate, we'd be glad to have you up here for it. Weddings are what we host most and Christmas in July books out, and if you have a party of your own in mind, Lynn is the one to talk to.",
+    "seatingHeading": "How many we can seat",
+    "seatingText": "We can seat about 80 of you inside and about 60 out on the verandahs. If you'd like the ceremony or the photos outdoors, there's the garden under the trees for that. Lynn looks after all our functions, so give her a ring with your date and a rough number of people and she'll take it from there.",
+    "weddingsHeading": "Weddings",
+    "weddingsText": "We've been hosting weddings here for a long time. You can have the ceremony in the garden or on the verandah and the reception inside or out, whichever suits you and the weather. There's a country church across the road as well, although it isn't ours to book, so you'd need to ask them yourselves. Once you have a date in mind, Darren and Lynn will work out the food and the timing with you here.",
+    "christmasHeading": "Christmas in July",
+    "christmasText": "In July we put on a Christmas menu with live entertainment, and with the fire lit it feels like the winter Christmas most of us never get. It books out, so get in early if you'd like to join us.",
+    "valentinesHeading": "Valentine's Day",
+    "valentinesText": "On 14 February we put on a Valentine's Day menu and decorate the room for the occasion. Ring or email us to book a table for the two of you, and we'll let you know what's on the menu this year.",
+    "partiesHeading": "Parties and groups",
+    "partiesText": "If you're bringing people up for a birthday, an anniversary or a work dinner, tell us what sort of meal you have in mind and we'll settle the menu with you beforehand. That might be three courses, with an entree, a main and a dessert, or a morning tea for a coach group on the way through. Kids are very welcome.",
+    "talkHeading": "Talk to us",
+    "talkText": "Ring {phone} or email {email} with your date and how many people you're expecting, and Lynn or Darren will get back to you. We're closed {closed days}, so if you write to us then it may take us a couple of days to reply."
+  },
+  "contact": {
+    "lede": "The best way to book is to give us a ring, especially if you're hoping for a table today or tomorrow. We're happy to answer any questions while we have you on the phone.",
+    "walkInNote": "You're always welcome to walk in, although it's safer to book so we can keep a table for you. If it's for today or tomorrow, please phone us.",
+    "socialText": "You'll find us on Facebook and Instagram. If you post photos from your visit, tag {hashtag} so we can see them.",
+    "parkingHeading": "Parking and access",
+    "parkingText": "There's parking here for cars and motorbikes, and room for a coach if you're bringing a group. You'll find a ramp at the entry if steps are a bother. We're fully licensed, so there's no BYO."
+  }
+}

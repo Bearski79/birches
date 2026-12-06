@@ -1,3 +1,5 @@
+import type pageTextDefaults from './pageText.json'
+
 export type HourRow = {
   day: string
   time: string
@@ -43,8 +45,11 @@ export type MenuContent = {
   sections: MenuSection[]
 }
 
+export type PageText = typeof pageTextDefaults
+
 export type SiteContent = {
   settings: SiteSettings
   menu: MenuContent
+  pageText: PageText
   fromCms: boolean
 }

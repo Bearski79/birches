@@ -41,7 +41,7 @@ export default function SocialLinks({ className = '' }: SocialLinksProps) {
           href={settings.facebookUrl}
           target="_blank"
           rel="noreferrer"
-          aria-label="Birches on Facebook"
+          aria-label="Birches on Facebook (opens in a new tab)"
         >
           <FacebookIcon />
         </a>
@@ -51,7 +51,7 @@ export default function SocialLinks({ className = '' }: SocialLinksProps) {
           href={settings.instagramUrl}
           target="_blank"
           rel="noreferrer"
-          aria-label="Photos tagged at Birches on Instagram"
+          aria-label="Photos tagged at Birches on Instagram (opens in a new tab)"
         >
           <InstagramIcon />
         </a>

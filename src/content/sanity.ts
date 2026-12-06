@@ -1,7 +1,7 @@
 import { createClient, type SanityClient } from '@sanity/client'
 import groq from 'groq'
-import { defaultMenu, defaultSettings } from './defaults'
-import type { Banner, HourRow, MenuContent, MenuItem, MenuSection, SiteContent, SiteSettings } from './types'
+import { defaultMenu, defaultPageText, defaultSettings } from './defaults'
+import type { Banner, HourRow, MenuContent, MenuItem, MenuSection, PageText, SiteContent, SiteSettings } from './types'
 
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined
 const dataset = (import.meta.env.VITE_SANITY_DATASET as string | undefined) || 'production'
@@ -49,6 +49,8 @@ const menuQuery = groq`*[_id == "menu"][0]{
     items[]{name, price, description, dietary}
   }
 }`
+
+const pageTextQuery = groq`*[_id == "pageText"][0]{home, about, menu, events, contact}`
 
 function pickString(value: unknown, fallback: string) {
   return typeof value === 'string' && value.trim() ? value : fallback
@@ -121,26 +123,46 @@ function mergeMenu(raw: Partial<MenuContent> | null): MenuContent {
   }
 }
 
+/** Each field falls back to the built-in wording when it's missing or blank in Sanity. */
+export function mergePageText(raw: unknown): PageText {
+  const source = (raw ?? {}) as Record<string, Record<string, unknown> | undefined>
+  const merged = {} as Record<string, Record<string, string>>
+  for (const [page, fields] of Object.entries(defaultPageText) as [string, Record<string, string>][]) {
+    merged[page] = {}
+    for (const [field, fallback] of Object.entries(fields)) {
+      merged[page][field] = pickString(source[page]?.[field], fallback)
+    }
+  }
+  return merged as PageText
+}
+
+const defaultContent: SiteContent = {
+  settings: defaultSettings,
+  menu: defaultMenu,
+  pageText: defaultPageText,
+  fromCms: false,
+}
+
 export async function loadSiteContent(): Promise<SiteContent> {
   const sanity = getClient()
-  if (!sanity) {
-    return { settings: defaultSettings, menu: defaultMenu, fromCms: false }
-  }
+  if (!sanity) return defaultContent
 
   try {
-    const [settingsRaw, menuRaw] = await Promise.all([
+    const [settingsRaw, menuRaw, pageTextRaw] = await Promise.all([
       sanity.fetch(settingsQuery),
       sanity.fetch(menuQuery),
+      sanity.fetch(pageTextQuery),
     ])
 
     return {
       settings: mergeSettings(settingsRaw),
       menu: mergeMenu(menuRaw),
-      fromCms: Boolean(settingsRaw || menuRaw),
+      pageText: mergePageText(pageTextRaw),
+      fromCms: Boolean(settingsRaw || menuRaw || pageTextRaw),
     }
   } catch (error) {
     console.warn('Sanity content unavailable, using defaults.', error)
-    return { settings: defaultSettings, menu: defaultMenu, fromCms: false }
+    return defaultContent
   }
 }
 

@@ -12,7 +12,11 @@ export const structure: StructureResolver = (S) =>
         .title('Menu')
         .id('menu')
         .child(S.document().schemaType('menu').documentId('menu')),
+      S.listItem()
+        .title('Page text')
+        .id('pageText')
+        .child(S.document().schemaType('pageText').documentId('pageText')),
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() !== 'siteSettings' && item.getId() !== 'menu',
+        (item) => !['siteSettings', 'menu', 'pageText'].includes(item.getId() ?? ''),
       ),
     ])

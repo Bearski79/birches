@@ -1,7 +1,7 @@
 :root {
   --forest: #1a2e22;
   --forest-deep: #0f1a14;
-  --moss: #5f7a62;
+  --moss: #57715a;
   --leaf: #8fa88a;
   --mist: #e8ede8;
   --parchment: #f3f6f2;
@@ -69,6 +69,7 @@ select {
 h1,
 h2,
 h3,
+h4,
 p {
   margin: 0;
 }
@@ -349,11 +350,59 @@ p {
   color: var(--white) !important;
 }
 
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 200;
+  padding: 0.7rem 1.1rem;
+  background: var(--forest);
+  color: var(--white);
+  font-size: 0.9rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+.nav-call {
+  display: none;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 1rem;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav.is-solid .nav-call,
+.nav.is-light .nav-call {
+  color: var(--forest);
+  border-color: rgba(26, 46, 34, 0.45);
+}
+
+.nav.is-open .nav-call {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
 .nav-toggle {
   display: none;
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: 0;
-  padding: 0.4rem;
+  padding: 0.4rem 0.6rem;
   cursor: pointer;
 }
 
@@ -376,6 +425,10 @@ p {
     display: block;
   }
 
+  .nav-call {
+    display: inline-flex;
+  }
+
   .nav-links {
     position: fixed;
     inset: var(--nav-h) 0 auto;
@@ -387,14 +440,17 @@ p {
     backdrop-filter: blur(14px);
     transform: translateY(-120%);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: transform 0.4s var(--ease), opacity 0.3s ease;
+    transition: transform 0.4s var(--ease), opacity 0.3s ease, visibility 0s linear 0.4s;
   }
 
   .nav.is-open .nav-links {
     transform: translateY(0);
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
+    transition: transform 0.4s var(--ease), opacity 0.3s ease, visibility 0s;
   }
 
   .nav.is-solid .nav-links,
@@ -736,7 +792,7 @@ p {
   right: clamp(0.5rem, 3.5vw, 3.25rem);
   width: clamp(140px, 15vw, 225px);
   height: clamp(210px, 24vw, 320px);
-  background-image: url("/images/tracings/eucalypt-leaf.png");
+  background-image: url("/images/tracings/eucalypt-leaf.webp");
   opacity: 0.55;
   transform: rotate(9deg);
 }
@@ -746,7 +802,7 @@ p {
   right: clamp(16%, 21vw, 26%);
   width: clamp(135px, 14vw, 205px);
   height: clamp(160px, 17vw, 245px);
-  background-image: url("/images/tracings/banksia-leaf.png");
+  background-image: url("/images/tracings/banksia-leaf.webp");
   opacity: 0.48;
   transform: rotate(-16deg);
 }
@@ -757,7 +813,7 @@ p {
   right: clamp(0.75rem, 4vw, 3.75rem);
   width: clamp(145px, 16vw, 230px);
   height: clamp(215px, 24vw, 330px);
-  background-image: url("/images/tracings/wedding-bush.png");
+  background-image: url("/images/tracings/wedding-bush.webp");
   opacity: 0.55;
   transform: rotate(-7deg);
 }
@@ -767,7 +823,7 @@ p {
   right: clamp(15%, 20vw, 25%);
   width: clamp(130px, 14vw, 195px);
   height: clamp(195px, 21vw, 290px);
-  background-image: url("/images/tracings/wattle-sprig.png");
+  background-image: url("/images/tracings/wattle-sprig.webp");
   opacity: 0.48;
   transform: rotate(14deg);
 }
@@ -778,7 +834,7 @@ p {
   right: clamp(0.5rem, 3vw, 3rem);
   width: clamp(135px, 15vw, 215px);
   height: clamp(205px, 22vw, 310px);
-  background-image: url("/images/tracings/wattle-sprig.png");
+  background-image: url("/images/tracings/wattle-sprig.webp");
   opacity: 0.55;
   transform: rotate(11deg);
 }
@@ -788,7 +844,7 @@ p {
   left: clamp(0.25rem, 2.25vw, 2.5rem);
   width: clamp(120px, 13vw, 185px);
   height: clamp(185px, 20vw, 275px);
-  background-image: url("/images/tracings/eucalypt-leaf.png");
+  background-image: url("/images/tracings/eucalypt-leaf.webp");
   opacity: 0.48;
   transform: rotate(18deg);
 }
@@ -800,7 +856,7 @@ p {
   left: clamp(-0.75rem, 1.5vw, 2rem);
   width: clamp(135px, 14vw, 205px);
   height: clamp(215px, 23vw, 315px);
-  background-image: url("/images/tracings/fern-frond.png");
+  background-image: url("/images/tracings/fern-frond.webp");
   opacity: 0.5;
   transform: rotate(-8deg);
 }
@@ -811,7 +867,7 @@ p {
   left: clamp(22%, 27vw, 35%);
   width: clamp(175px, 20vw, 275px);
   height: clamp(135px, 15vw, 210px);
-  background-image: url("/images/tracings/grass-tree-leaves.png");
+  background-image: url("/images/tracings/grass-tree-leaves.webp");
   opacity: 0.45;
   transform: rotate(4deg);
 }
@@ -893,6 +949,10 @@ p {
 .full-bleed-inner p {
   margin-top: 0.9rem;
   color: rgba(255, 255, 255, 0.85);
+}
+
+.full-bleed-inner p a:not(.btn) {
+  color: inherit;
 }
 
 .quote {
@@ -998,7 +1058,7 @@ p {
   margin-top: 0.75rem;
   max-width: 36rem;
   font-size: 0.95rem;
-  color: rgba(20, 26, 22, 0.65);
+  color: rgba(20, 26, 22, 0.75);
 }
 
 .menu-grid {
@@ -1008,7 +1068,8 @@ p {
 }
 
 .menu-group h2,
-.menu-group h3 {
+.menu-group h3,
+.menu-item h4 {
   font-family: var(--font-display);
   font-size: 2.2rem;
   font-weight: 500;
@@ -1030,7 +1091,7 @@ p {
   gap: 0.35rem 1.5rem;
 }
 
-.menu-item h3 {
+.menu-item h4 {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 500;
@@ -1045,7 +1106,7 @@ p {
 .menu-item p {
   grid-column: 1 / -1;
   font-size: 0.92rem;
-  color: rgba(20, 26, 22, 0.65);
+  color: rgba(20, 26, 22, 0.74);
 }
 
 .menu-photos {
@@ -1120,7 +1181,7 @@ p {
 }
 
 .hours-list .day {
-  color: rgba(20, 26, 22, 0.55);
+  color: rgba(20, 26, 22, 0.72);
 }
 
 .contact-form {
@@ -1181,7 +1242,7 @@ p {
   font-size: 0.92rem;
   font-style: italic;
   line-height: 1.45;
-  color: rgba(20, 26, 22, 0.65);
+  color: rgba(20, 26, 22, 0.74);
 }
 
 .map-panel {
@@ -1245,7 +1306,7 @@ p {
   left: 48%;
   width: clamp(165px, 19vw, 240px);
   height: clamp(125px, 14vw, 185px);
-  background-image: url("/images/tracings/grass-tree-leaves.png");
+  background-image: url("/images/tracings/grass-tree-leaves.webp");
   opacity: 0.48;
   transform: translateX(-50%) rotate(-3deg);
 }
@@ -1255,7 +1316,7 @@ p {
   right: clamp(-0.5rem, 1.5vw, 2rem);
   width: clamp(110px, 12vw, 165px);
   height: clamp(175px, 19vw, 250px);
-  background-image: url("/images/tracings/fern-frond.png");
+  background-image: url("/images/tracings/fern-frond.webp");
   opacity: 0.48;
   transform: rotate(15deg);
 }
@@ -1282,6 +1343,12 @@ p {
   font-size: 0.9rem;
 }
 
+.footer-meta a {
+  display: inline-block;
+  padding-block: 0.7rem;
+  margin-block: -0.7rem;
+}
+
 .footer-meta a:hover {
   color: var(--white);
 }
@@ -1299,13 +1366,16 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 0.15rem;
+  margin-inline-start: -7px;
 }
 
 .social-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--forest);
   transition: color 0.25s ease, transform 0.25s var(--ease);
 }
@@ -1339,7 +1409,7 @@ p {
 
 .footer-hashtag {
   margin-top: 0.85rem;
-  color: rgba(232, 237, 232, 0.55);
+  color: rgba(232, 237, 232, 0.72);
 }
 
 .footer-hashtag span {
@@ -1392,6 +1462,54 @@ p {
   align-content: center;
 }
 
+.privacy {
+  padding-top: calc(var(--nav-h) + var(--banner-h) + clamp(2.5rem, 6vw, 4.5rem));
+}
+
+.privacy h2 {
+  margin: 2.25rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.privacy p:not(.section-copy) {
+  line-height: 1.7;
+  color: rgba(26, 46, 34, 0.8);
+}
+
+.privacy p + p {
+  margin-top: 0.9rem;
+}
+
+.privacy a {
+  color: var(--forest);
+  border-bottom: 1px solid rgba(26, 46, 34, 0.3);
+}
+
+.privacy a:hover {
+  border-bottom-color: var(--forest);
+}
+
+.privacy .privacy-updated {
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+}
+
+.footer-privacy {
+  display: inline-block;
+  margin-left: 0.9rem;
+  padding-block: 0.7rem;
+  margin-block: -0.7rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-privacy:hover {
+  color: var(--white);
+}
+
 .testimonials-intro {
   max-width: 36rem;
   margin-bottom: 2.5rem;
@@ -1413,16 +1531,6 @@ p {
   flex-direction: column;
   align-items: center;
   cursor: default;
-}
-
-.sketch:focus {
-  outline: none;
-}
-
-.sketch:focus-visible {
-  outline: 2px solid var(--ember);
-  outline-offset: 4px;
-  border-radius: 2px;
 }
 
 .sketch img {
@@ -1454,9 +1562,7 @@ p {
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s linear 0.2s;
 }
 
-.sketch:hover .sketch-caption,
-.sketch:focus .sketch-caption,
-.sketch:focus-visible .sketch-caption {
+.sketch:hover .sketch-caption {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
@@ -1539,7 +1645,7 @@ p {
   left: clamp(-0.75rem, 1.5vw, 2.25rem);
   width: clamp(140px, 15vw, 210px);
   height: clamp(165px, 18vw, 250px);
-  background-image: url("/images/tracings/banksia-leaf.png");
+  background-image: url("/images/tracings/banksia-leaf.webp");
   opacity: 0.5;
   transform: rotate(-12deg);
 }
@@ -1549,7 +1655,7 @@ p {
   left: clamp(20%, 26vw, 34%);
   width: clamp(135px, 14vw, 195px);
   height: clamp(195px, 21vw, 280px);
-  background-image: url("/images/tracings/wedding-bush.png");
+  background-image: url("/images/tracings/wedding-bush.webp");
   opacity: 0.45;
   transform: rotate(17deg);
 }
@@ -1586,9 +1692,24 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 1.15rem;
+  min-height: 44px;
+  margin-top: 0.6rem;
   color: var(--forest);
   transition: color 0.25s ease;
+}
+
+.reviews-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reviews-link:hover {
+  color: var(--forest);
 }
 
 .rating-row:hover {
@@ -1802,7 +1923,7 @@ p {
 }
 
 .section-head-with-sketch:has(.sketch-menu) + .menu-grid > .menu-group:first-child > h3,
-.section-head-with-sketch:has(.sketch-menu) + .menu-grid > .menu-group:first-child > .menu-items > .menu-item:nth-child(-n + 3) > h3 {
+.section-head-with-sketch:has(.sketch-menu) + .menu-grid > .menu-group:first-child > .menu-items > .menu-item:nth-child(-n + 3) > h4 {
   border-bottom-color: transparent;
   background-image: linear-gradient(
     to right,
@@ -1826,7 +1947,7 @@ p {
   }
 
   .section-head-with-sketch:has(.sketch-menu) + .menu-grid > .menu-group:first-child > h3,
-  .section-head-with-sketch:has(.sketch-menu) + .menu-grid > .menu-group:first-child > .menu-items > .menu-item:nth-child(-n + 3) > h3 {
+  .section-head-with-sketch:has(.sketch-menu) + .menu-grid > .menu-group:first-child > .menu-items > .menu-item:nth-child(-n + 3) > h4 {
     border-bottom-color: rgba(26, 46, 34, 0.15);
     background-image: none;
   }

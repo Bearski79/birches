@@ -1,27 +1,31 @@
-import { useId } from 'react'
-
 type SketchProps = {
   src: string
   alt: string
   name: string
   className?: string
   framed?: boolean
+  width?: number
+  height?: number
 }
 
-export default function Sketch({ src, alt, name, className, framed = false }: SketchProps) {
-  const tooltipId = useId()
+export default function Sketch({
+  src,
+  alt,
+  name,
+  className,
+  framed = false,
+  width = 864,
+  height = 1152,
+}: SketchProps) {
   const figureClass = className ? `sketch ${className}` : 'sketch'
-  const image = <img src={src} alt={alt} loading="lazy" />
+  const image = (
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  )
 
   return (
-    <figure
-      className={figureClass}
-      tabIndex={0}
-      aria-label={name}
-      aria-describedby={tooltipId}
-    >
+    <figure className={figureClass}>
       {framed ? <div className="sketch-frame">{image}</div> : image}
-      <figcaption className="sketch-caption" id={tooltipId} role="tooltip">
+      <figcaption className="sketch-caption" aria-hidden="true">
         {name}
       </figcaption>
     </figure>

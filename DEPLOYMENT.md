@@ -28,9 +28,11 @@ From the project root (`E:\Birches` or your clone):
 
 ```bash
 npm install
-npm run build
+npm run check
 npm run preview
 ```
+
+- `check` runs the lint, the tests and the build
 
 - `build` outputs to `dist/`  
 - `preview` serves that folder locally so you can smoke-test before deploy  
@@ -133,7 +135,7 @@ From `studio/`:
 npx sanity dataset import seed/initialContent.ndjson production
 ```
 
-This loads current menu, hours, contact, and social defaults so staff aren’t starting from a blank CMS.
+This loads current menu, hours, contact, social defaults and page text so staff aren’t starting from a blank CMS. If the dataset already has content, add `--missing` to load only what isn't there yet (for example the new Page text) without overwriting staff edits.
 
 ### Run Studio locally
 
@@ -142,7 +144,7 @@ npm run studio
 ```
 
 Open the URL Terminal prints (usually `http://localhost:3333`).  
-Edit **Site settings** and **Menu**, then publish.
+Edit **Site settings**, **Menu** and **Page text**, then publish.
 
 ### Deploy Studio for staff
 
@@ -173,8 +175,11 @@ Invite editors in Sanity manage (email invites / roles).
 - Facebook, Instagram, hashtag  
 - Contact form booking note  
 - Full menu (sections, dishes, prices, dietary tags)  
+- **Page text**: the main headings and paragraphs on Home, About, Menu, Events and Contact  
 
-Page copy (About story, Events text, testimonials) is still in the React pages and needs a code change + redeploy to update — unless you later extend the CMS schemas.
+In Page text, staff can type `{open days}`, `{dinner days}`, `{closed days}`, `{phone}`, `{email}` or `{hashtag}` and the site fills them in from Site settings, so the wording stays right when the hours change. "Mt Mee" is kept on one line automatically. A field left blank shows the built-in wording from `src/content/pageText.json`.
+
+Still in code: button labels, photo captions (alt text), guest quotes, sketch names and the privacy page. If you add a new paragraph to a page, add it to `src/content/pageText.json` too; Studio picks up the new field and its starting wording from there.
 
 ---
 
@@ -187,6 +192,16 @@ The Contact form uses **`mailto:`**. It opens the visitor’s email app with a d
 - Guest must press Send in their mail app  
 
 For true “submit and email arrives automatically,” add a service later (e.g. Netlify Forms, Formspree) and wire the form to it.
+
+---
+
+## 7a. Security headers, SEO files and images
+
+- `netlify.toml` and `vercel.json` send a Content-Security-Policy and other security headers. If you add a third-party service (analytics, a booking widget, an embedded map), add its domain to the matching CSP directive in **both** files or the browser will block it. Also update `src/pages/Privacy.tsx`, which currently tells visitors the site has no cookies, analytics or trackers.
+- `npm run build` runs `scripts/route-html.mjs`, which writes a per-page `index.html` (title, description, share image) and `sitemap.xml`. Page titles and descriptions live in `src/content/pageMeta.json`. If the live domain is not `https://www.birchesrestaurant.com.au`, change `siteUrl` there and in `public/robots.txt` and `index.html`.
+- Site images are WebP. Full-size originals are kept in `source-images/` (not deployed). To add a new photo, drop the JPG/PNG into `public/images/` and run `python scripts/optimize-images.py`.
+- Photos shown at part width (tiles, galleries) also have smaller copies (`-640`, `-960`, `-1280`) so phones and small tiles download less. They're listed in `scripts/responsive-images.py`; if you replace one of those photos, run `python scripts/optimize-images.py` and then `python scripts/responsive-images.py`. To give a new part-width photo copies, add its name to that list, run the script, and use `responsiveImage(src, sizes)` from `src/content/images.ts` on the `<img>`.
+- The pre-built pages and `404.html` come from `src/entry-server.tsx`. Netlify and Vercel serve `404.html` with a real 404 status for unknown addresses.
 
 ---
 
@@ -220,6 +235,9 @@ For true “submit and email arrives automatically,” add a service later (e.g.
 | --- | --- |
 | `npm run dev` | Local website |
 | `npm run build` | Production build → `dist/` |
+| `npm run lint` | Check the code for common mistakes (ESLint) |
+| `npm test` | Run the automated tests (Vitest) |
+| `npm run check` | Lint, test and build in one go; run before every deploy |
 | `npm run preview` | Preview production build |
 | `npm run studio` | Local Sanity Studio |
 | `npm run studio:deploy` | Deploy Studio to Sanity hosting |

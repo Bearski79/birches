@@ -9,6 +9,7 @@
     "module": "Preserve",
     "moduleDetection": "force",
     "jsx": "preserve",
+    "resolveJsonModule": true,
     "incremental": true
   },
   "include": ["**/*.ts", "**/*.tsx"],

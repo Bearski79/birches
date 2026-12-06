@@ -1,20 +1,19 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { defaultMenu, defaultSettings } from './defaults'
+import { defaultMenu, defaultPageText, defaultSettings } from './defaults'
 import { loadSiteContent } from './sanity'
 import type { SiteContent } from './types'
 
-const SiteContentContext = createContext<SiteContent>({
+const initialContent: SiteContent = {
   settings: defaultSettings,
   menu: defaultMenu,
+  pageText: defaultPageText,
   fromCms: false,
-})
+}
+
+const SiteContentContext = createContext<SiteContent>(initialContent)
 
 export function SiteContentProvider({ children }: { children: ReactNode }) {
-  const [content, setContent] = useState<SiteContent>({
-    settings: defaultSettings,
-    menu: defaultMenu,
-    fromCms: false,
-  })
+  const [content, setContent] = useState<SiteContent>(initialContent)
 
   useEffect(() => {
     let active = true
